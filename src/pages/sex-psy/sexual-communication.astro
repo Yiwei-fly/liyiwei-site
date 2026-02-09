@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import PostNav from "../../components/PostNav.astro";
+
+import ArticleCTA from "../../components/ArticleCTA.astro";
+
+const meta = {
+  title: "性与亲密：为什么“想要”常常说不出口？",
+  desc: "从羞耻、边界与沟通谈起，理解性在关系中的位置。",
+  date: "2026-02-09",
+};
+
+const nav = {
+  prev: { title: "为什么很多关系问题，本质是情绪调节失败？", href: "/sex-psy/emotion-regulation" },
+  next: { title: "返回栏目", href: "/sex-psy" },
+};
+---
+
+<BaseLayout 
+    title={meta.title} 
+    description={meta.desc} 
+    canonical="https://liyiwei.cc/sex-psy/sexual-communication">
+  <article>
+    <h1>{meta.title}</h1>
+    <p class="sub">发布日期：{meta.date}</p>
+
+    <section class="card" style="margin-top:14px;">
+
+      <p>
+        很多人不是“不想表达”，而是开口的那一刻就被羞耻感、担心被评价、担心被拒绝按住了。
+        结果想要变成暗示、试探，最后演化成误会与拉扯。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>一｜说不出口的背后：羞耻与“我不值得”</h2>
+      <p>
+        对性需求的表达，往往会触发羞耻与自我价值议题：我这样会不会很“贪”？会不会被认为不体面？
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>二｜边界与同意：表达不是索取</h2>
+      <p>
+        清晰表达不是施压，反而是尊重：我说清楚我想要什么，你也有权说“愿意/不愿意/需要时间”。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>三｜更可行的说法（比“你爱不爱我”有效）</h2>
+      <ul>
+        <li>“我最近更想要亲密一点，你愿意这周找个时间聊聊我们怎么更舒服吗？”</li>
+        <li>“我有点紧张，但我想更诚实：我希望我们在亲密上更主动一点。”</li>
+        <li>“如果你不想也没关系，我更想知道你的感受和节奏。”</li>
+      </ul>
+    </section>
+
+    <ArticleCTA channel="sex-psy" />
+
+    <PostNav prev={nav.prev} next={nav.next} />
+
+  </article>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+/**
+ * ⚠️ 母模板文件（DO NOT EDIT）
+ * 用法：复制此文件 → 重命名 → 再开始写内容
+ * 不要直接在此文件中写文章正文
+ */
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostNav from "../../components/PostNav.astro";
+import ArticleCTA from "../../components/ArticleCTA.astro";
+import { sexPsyPosts } from "../../content/sexPsyPosts";
+import { getPrevNext } from "../../content/nav";
+
+/**
+ * 【必改 1】文章 slug（用于路径 & canonical）
+ * 文件名也要和 slug 一致
+ */
+const slug = "your-slug-here";
+
+/**
+ * 【必改 2】文章 meta（SEO & 页面展示）
+ */
+const meta = {
+  title: "文章标题写在这里",
+  desc: "一句话说明这篇文章解决什么问题。",
+  date: "2026-02-09",
+};
+
+/**
+ * 【必改 3】上下篇导航（可以先写死，后面再自动化）
+ */
+const nav = {
+  prev: { title: "返回栏目", href: "/sex-psy" },
+  next: { title: "下一篇文章标题", href: "/sex-psy/next-slug" },
+};
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.desc}
+  canonical={`https://liyiwei.cc/sex-psy/${slug}`}
+>
+  <article>
+    <!-- 标题区 -->
+    <h1>{meta.title}</h1>
+    <p class="sub">发布日期：{meta.date}</p>
+
+    <!-- 正文开始 -->
+    <section class="card" style="margin-top:14px;">
+      <p>
+        在这里写引言。  
+        说明：为什么要读这篇文章？你想拆清楚什么？
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>一｜小标题</h2>
+      <p>
+        正文段落。  
+        建议：一段不超过 4 行，利于阅读。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>二｜小标题</h2>
+      <ul>
+        <li>观点 1</li>
+        <li>观点 2</li>
+        <li>观点 3</li>
+      </ul>
+    </section>
+
+    <!-- 咨询转化 CTA（自动根据栏目换文案） -->
+    <ArticleCTA channel="sex-psy" />
+
+    <!-- 上一篇 / 下一篇 -->
+    <PostNav prev={nav.prev} next={nav.next} />
+  </article>
+</BaseLayout>

@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import { site } from "../config/site";
+
+const brand = { name: "一为" };
+
+const pricing = [
+  {
+    name: "4次套餐",
+    hint: "建议 1–2 个月完成",
+    time: "50分钟 × 4",
+    price: "¥1799",
+    note: "最适合大多数人：把问题从“反复发生”推进到“能稳定改变”。",
+    badge: "推荐",
+    recommended: true,
+  },
+  {
+    name: "8次套餐",
+    hint: "建议 2–3 个月",
+    time: "50分钟 × 8",
+    price: "¥3299",
+    note: "适合核心议题的系统性工作：关系模式 / 自我价值 / 跨文化适应。",
+    badge: "进阶",
+    recommended: false,
+  },
+  {
+    name: "首次咨询（评估向）",
+    hint: "仅限首次",
+    time: "50分钟",
+    price: "¥399",
+    note: "用于评估是否适合进入正式咨询，并确定目标与方案。",
+    badge: "入口",
+    recommended: false,
+  },
+  {
+    name: "正式单次咨询",
+    hint: "议题明确",
+    time: "50分钟",
+    price: "¥499",
+    note: "适合临时需要一次推进的人。",
+    badge: "",
+    recommended: false,
+  },
+];
+
+const fit = [
+  "情绪困扰：焦虑、内耗、情绪波动、压力相关问题",
+  "关系议题：亲密关系拉扯、沟通困难、边界问题",
+  "跨文化生活：孤独、适应困难、身份与归属感冲突",
+  "自我议题：价值感低、拖延、卡住、方向感缺失",
+];
+
+const notFit = [
+  "处于自/他伤风险或需要紧急危机干预",
+  "需要精神科药物评估或处方",
+  "当前对咨询无意愿，仅希望改变他人",
+];
+
+const process = [
+  { t: "1｜提交申请", d: "填写表单，说明你的情况与需求（含时区与时间偏好）。" },
+  { t: "2｜确认适配", d: "我会在 24 小时内确认是否适配，并给出建议。" },
+  { t: "3｜付款与排期", d: "确认后发送腾讯会议链接与付款方式。" },
+  { t: "4｜开始咨询", d: "线上 50 分钟，聚焦问题拆解与可执行改变。" },
+];
+
+---
+
+<BaseLayout
+  title={`咨询服务｜${brand.name}`}
+  description="心理咨询服务说明：适合人群、流程、收费与预约入口。"
+>
+  <h1>咨询服务</h1>
+  <p class="sub">
+    目标：把你的困扰说清楚、拆到可改变的部分，并推进具体行动。线上咨询为主（中文 / 英文）。
+  </p>
+
+  <section class="grid">
+    <div class="card">
+      <h2>收费</h2>
+      <p class="sub" style="margin: 0 0 10px;">
+        选择建议：大多数长期困扰更适合从 <b>4次套餐</b> 开始；单次更像“先试一次”。
+      </p>
+
+      <div class="price">
+        {pricing.map((p) => (
+          <div class={"plan" + (p.recommended ? " recommended" : "")}>
+            <div class="plan-head">
+              <div class="plan-title">
+                {p.badge ? (
+                  <span
+                    class={
+                      "badge" +
+                      (p.recommended
+                        ? " reco"
+                        : p.badge === "进阶"
+                        ? " adv"
+                        : "")
+                    }
+                  >
+                    {p.badge}
+                  </span>
+                ) : null}
+
+                <span class="name">{p.name}</span>
+                {p.hint ? <span class="plan-hint">{p.hint}</span> : null}
+              </div>
+
+              <div class="plan-meta">
+                    {p.time}{" · "}{p.price}
+                </div>
+            </div>
+            <div style="color: var(--muted); margin-top: 6px;">
+              {p.note}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta">
+        <a
+          class="btn primary"
+          href={site.booking.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {site.booking.label}
+        </a>
+
+        <a class="btn" href={site.booking.backupHref}>
+          {site.booking.backupLabel}
+        </a>
+      </div>
+
+      <div class="note">
+        提交申请后，我会在 24 小时内确认是否适配，并发送腾讯会议链接与付款方式。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>适合 / 不适合</h2>
+      <b>适合：</b>
+      <ul>
+        {fit.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+
+      <div style="height: 10px;"></div>
+
+      <b>不适合：</b>
+      <ul>
+        {notFit.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top: 14px;">
+    <h2>流程</h2>
+    <ul>
+      {process.map((s) => (
+        <li>
+          <b>{s.t}</b>
+          <span style="color: var(--muted);"> — {s.d}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="note">
+    若你是学生或处于低收入阶段，但有明确改变意愿，可在申请中说明情况，可能获得专项支持名额（数量有限）。
+  </div>
+
+  <div class="note">
+    改期与取消：提前 24 小时可免费改期 1 次；24 小时内取消 / 爽约将收取该次费用的 50%。<br />
+    套餐有效期：4次 / 8次套餐自首次咨询起 8 周 / 16 周内完成，逾期未用视为自动失效。
+  </div>
+</BaseLayout>

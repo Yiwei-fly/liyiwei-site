@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+---
+
+<BaseLayout title={`联系｜${site.brand.name}`} description="咨询预约、合作与一般联系入口。">
+  <h1>联系</h1>
+  <p class="sub">
+    你可以根据你的目的，选择下面最合适的方式联系我。
+  </p>
+
+  <section class="grid" style="margin-top:14px;">
+    <!-- 咨询 -->
+    <div class="card">
+      <h2>咨询相关</h2>
+      <p class="sub">
+        如果你是想预约心理咨询，或确认是否适合开始咨询，请优先通过申请表。
+      </p>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+        <a
+          class="btn primary"
+          href={site.booking.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {site.booking.label}
+        </a>
+        <a class="btn" href="/services">查看咨询服务说明</a>
+      </div>
+
+      <div class="note">
+        提交申请后，我会在 24 小时内确认是否适配，并提供后续安排。
+      </div>
+    </div>
+
+    <!-- 合作 -->
+    <div class="card">
+      <h2>合作与其他事宜</h2>
+      <p class="sub">
+        如果你是想进行合作、内容共创、项目讨论，或有其他非咨询相关的沟通需求，可以通过下方方式联系。
+      </p>
+
+      <ul>
+        <li>品牌 / 内容合作</li>
+        <li>讲座、Workshop、项目支持</li>
+        <li>其他需要提前沟通的事项</li>
+      </ul>
+
+      <div class="note">
+        合作方向暂不设限，欢迎直接说明你的想法与背景。
+      </div>
+    </div>
+  </section>
+
+  <!-- 一般联系方式 -->
+  <section class="card" style="margin-top:14px;">
+    <h2>一般联系方式</h2>
+    <p class="sub">
+      如果你不确定该选哪一类，或只是简单咨询，可以通过以下方式联系。
+    </p>
+
+    <ul>
+      {site.contact.email && <li>邮箱：{site.contact.email}</li>}
+      {site.contact.wechat && <li>微信：{site.contact.wechat}</li>}
+      {!site.contact.email && !site.contact.wechat && (
+        <li>联系方式将在近期补充。</li>
+      )}
+    </ul>
+
+    <div class="note">
+      为了更高效地回复，请在联系时尽量说明你的来意。
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+const {
+  channel = "default", // "sex-psy" | "relationships" | "emotion" | "default"
+  text,
+  button,
+  href = "/services",
+} = Astro.props;
+
+const presets = {
+  default: {
+    text: "如果你在类似的问题上反复卡住，可以考虑通过咨询把模式拆清楚。",
+    button: "查看咨询服务",
+  },
+  "sex-psy": {
+    text: "如果你在亲密、性沟通或欲望表达上反复卡住，咨询可以帮你把羞耻、边界与沟通模式拆清楚。",
+    button: "预约咨询",
+  },
+  relationships: {
+    text: "如果你在关系里反复拉扯、争吵或回避，通常不是技巧问题，而是互动模式没被看清。",
+    button: "预约咨询",
+  },
+  emotion: {
+    text: "如果你经常焦虑、内耗或情绪失控，咨询可以帮你把触发点与调节路径拆清楚，并推进改变。",
+    button: "预约咨询",
+  },
+} as const;
+
+type Channel = keyof typeof presets;
+
+// 让 channel 变成可控 key，避免 presets[channel] 报错
+const key = (channel in presets ? channel : "default") as Channel;
+
+const preset = presets[key];
+const finalText = text ?? preset.text;
+const finalButton = button ?? preset.button;
+---
+
+<section class="card" style="margin-top:14px;">
+  <p class="sub">{finalText}</p>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+    <a class="btn primary" href={href}>{finalButton}</a>
+    <a class="btn" href="/services">了解收费与流程</a>
+  </div>
+
+  <div class="note">
+    咨询以线上为主，提交申请后 24 小时内确认是否适配。
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { sexPsyPosts } from "../../content/sexPsyPosts";
+
+const posts = sexPsyPosts
+  .slice()
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+---
+
+<BaseLayout title="性与心理｜科普" description="性、亲密关系与心理机制的科普文章。">
+  <h1>性与心理 · 科普</h1>
+  <p class="sub">
+    面向泛华人的心理科普内容，关注性、亲密关系与情绪机制。
+  </p>
+
+  <section class="grid" style="margin-top:14px;">
+    {posts.map((p) => (
+      <a
+        class="card"
+        href={`/sex-psy/${p.slug}`}
+        style="display:block; cursor:pointer;"
+      >
+        <h2>{p.title}</h2>
+        <div class="sub">{p.desc}</div>
+        <div class="note" style="border-top:none; padding-top:0; margin-top:10px;">
+          阅读 → <span style="color: var(--muted);">{p.date}</span>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <div class="note">
+    本栏目内容用于科普与理解，不构成医疗或诊断建议。
+  </div>
+</BaseLayout>

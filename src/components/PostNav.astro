@@ -1,0 +1,19 @@
+---
+const { prev, next } = Astro.props;
+
+// prev/next 结构：{ title: string, href: string }
+---
+
+<section class="grid" style="margin-top:14px;">
+  <a class="card" href={prev?.href || "/sex-psy"} style="display:block;">
+    <h2 style="margin-bottom:6px;">上一篇</h2>
+    <div class="sub">{prev?.title || "返回栏目"}</div>
+    <div class="note" style="border-top:none; padding-top:0; margin-top:10px;">打开 →</div>
+  </a>
+
+  <a class="card" href={next?.href || "/sex-psy"} style="display:block;">
+    <h2 style="margin-bottom:6px;">下一篇</h2>
+    <div class="sub">{next?.title || "返回栏目"}</div>
+    <div class="note" style="border-top:none; padding-top:0; margin-top:10px;">打开 →</div>
+  </a>
+</section>

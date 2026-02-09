@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import PostNav from "../../components/PostNav.astro";
+
+import ArticleCTA from "../../components/ArticleCTA.astro";
+
+import { sexPsyPosts } from "../../content/sexPsyPosts";
+
+const meta = {
+  title: "为什么很多关系问题，本质是情绪调节失败？",
+  desc: "从情绪调节的角度，理解亲密关系中的反复争吵与拉扯。",
+  date: "2026-02-09",
+};
+
+const slug = "emotion-regulation";
+const post = sexPsyPosts.find((p) => p.slug === slug);
+const tag = post?.tag ?? "relationship";
+
+const nav = {
+  prev: { title: "返回栏目", href: "/sex-psy" },
+  next: { title: "性与亲密：为什么“想要”常常说不出口？", href: "/sex-psy/sexual-communication" },
+};
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.desc}
+  canonical="https://liyiwei.cc/sex-psy/emotion-regulation"
+>
+  <article>
+    <h1>{meta.title}</h1>
+    <p class="sub">发布日期：{meta.date}</p>
+
+    <section class="card" style="margin-top:14px;">
+      <p>
+        很多亲密关系中的问题，表面看起来是沟通、态度或立场冲突，
+        但更深层的原因，往往是情绪调节能力在压力下失效。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>一｜情绪不是问题，失控才是</h2>
+      <p>
+        情绪本身并不会破坏关系，真正破坏关系的是在高唤醒状态下
+        无法暂停、反思与调整反应的能力。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>二｜亲密关系为什么更容易失控？</h2>
+      <p>
+        因为亲密关系天然更接近依恋系统，
+        会放大不安全感、羞耻与被抛弃的恐惧。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>三｜可以如何开始改变？</h2>
+      <ul>
+        <li>先识别自己的高唤醒触发点</li>
+        <li>建立暂停而非反击的能力</li>
+        <li>在安全情境中练习新的反应方式</li>
+      </ul>
+    </section>
+
+    
+    <ArticleCTA tag={tag} />
+
+    <PostNav prev={nav.prev} next={nav.next} />
+  </article>
+</BaseLayout>

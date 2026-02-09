@@ -1,17 +1,73 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
 
+const bullets = [
+  "把困扰梳理成清晰结构：你到底卡在哪里？",
+  "把“想变好”落到行动：目标、边界、节奏与复盘",
+  "适合：情绪内耗 / 关系拉扯 / 跨文化适应 / 自我价值与行动卡住",
+];
+
+const quick = [
+  { t: "咨询服务", d: "收费、流程、适合人群与预约入口", href: "/services" },
+  { t: "关于我", d: "心理背景与擅长方向", href: "/about" },
+  { t: "联系与合作", d: "合作沟通与一般联系入口", href: "/contact" },
+  { t: "性与心理科普", d: "性、亲密与心理机制的文章", href: "/sex-psy" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={`${site.brand.name}｜心理咨询与内容`}
+  description="面向泛华人的心理咨询：情绪、关系、跨文化适应与自我价值困扰。在线预约与合作联系。"
+>
+  <h1 style="margin-top:18px;">
+    {site.brand.name} · 心理咨询
+  </h1>
+  <p class="sub">
+    {site.brand.tagline || "面向泛华人：情绪、关系、跨文化适应与自我价值困扰。"}
+  </p>
+
+  <section class="card" style="margin-top:14px;">
+    <h2>你来这里可以得到什么</h2>
+    <ul>
+      {bullets.map((x) => <li>{x}</li>)}
+    </ul>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+      <a class="btn primary" href={site.booking.href} target="_blank" rel="noreferrer">
+        {site.booking.label}
+      </a>
+      <a class="btn" href="/services">先看服务说明</a>
+      <a class="btn" href="/about">了解我</a>
+    </div>
+
+    <div class="note">
+      如果你不确定是否适合开始，先提交申请表即可；我会在确认时给出建议（包括是否需要套餐）。
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:14px;">
+    {quick.map((x) => (
+      <a class="card" href={x.href} style="display:block;">
+        <h2 style="margin-bottom:6px;">{x.t}</h2>
+        <div class="sub">{x.d}</div>
+        <div class="note" style="border-top:none; padding-top:0; margin-top:10px;">
+          点击进入 →
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section class="card" style="margin-top:14px;">
+    <h2>适合你吗？（30秒自测）</h2>
+    <ul>
+      <li>你有一个反复困扰的问题，已经影响生活/关系/效率</li>
+      <li>你愿意把问题说清楚，并接受结构化推进</li>
+      <li>你希望看到可执行的改变，而不仅是情绪缓解</li>
+    </ul>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+      <a class="btn primary" href={site.booking.href} target="_blank" rel="noreferrer">提交申请</a>
+      <a class="btn" href="/services">查看收费与流程</a>
+    </div>
+  </section>
+</BaseLayout>

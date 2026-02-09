@@ -1,0 +1,18 @@
+---
+import { site } from "../config/site";
+
+const { brand = site.brand.name } = Astro.props;
+---
+
+<header class="nav">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>{brand}</span>
+  </div>
+
+  <nav class="links">
+    {site.nav.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
+  </nav>
+</header>
